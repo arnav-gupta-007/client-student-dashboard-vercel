@@ -1,0 +1,54 @@
+.ksp-portal-root .ksp-compact-filter{align-items:center}.ksp-portal-root .ksp-results-count{margin-left:auto;font-size:10px;color:#829099}.ksp-portal-root .ksp-table-wrap{overflow:auto}.ksp-portal-root .ksp-data-table{width:100%;border-collapse:collapse;text-align:left;min-width:620px}.ksp-portal-root .ksp-data-table th{font-size:9px;letter-spacing:.3px;text-transform:uppercase;color:#8a959c;font-weight:700;background:#f9fbfc;padding:11px 10px;border-top:1px solid #edf0f2;border-bottom:1px solid #edf0f2}.ksp-portal-root .ksp-data-table td{padding:12px 10px;border-bottom:1px solid #eff2f4;color:#68757e;font-size:10px}.ksp-portal-root .ksp-table-primary{display:flex;flex-direction:column;gap:4px;color:#36434c;font-size:10px;font-weight:600}.ksp-portal-root .ksp-table-primary small{color:#89949c;font-weight:400;font-size:9px}.ksp-portal-root .ksp-text-link{color:var(--ksp-teal);font-size:10px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+@media(max-width:760px){.ksp-portal-root .ksp-results-count{font-size:9px}}
+
+.ksp-portal-root .ksp-applications-page{display:flex;flex-direction:column;gap:15px;min-width:0}
+.ksp-portal-root .ksp-application-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ksp-portal-root .ksp-application-metric{display:flex;min-height:70px;flex-direction:column;justify-content:center;gap:5px;padding:12px 15px;border:1px solid #dce2e6;border-radius:11px;background:#fff}
+.ksp-portal-root .ksp-application-metric span{color:#505b62;font-size:10px}
+.ksp-portal-root .ksp-application-metric strong{color:#252e34;font-size:18px;font-weight:700;line-height:1.1}
+.ksp-portal-root .ksp-applications-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ksp-portal-root .ksp-application-tabs, .ksp-portal-root .ksp-application-controls{display:flex;align-items:center;gap:9px}
+.ksp-portal-root .ksp-application-tabs button{height:31px;padding:0 13px;border:1px solid #dce2e6;border-radius:6px;background:#fff;color:#3e4a51;font-size:10px;cursor:pointer}
+.ksp-portal-root .ksp-application-tabs button.ksp-active{border-color:var(--ksp-teal);background:var(--ksp-teal);color:#fff}
+.ksp-portal-root .ksp-application-search{display:flex;width:252px;height:31px;align-items:center;gap:8px;padding:0 10px;border:1px solid #dce2e6;border-radius:6px;background:#fff;color:#75828a}
+.ksp-portal-root .ksp-application-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#34414a;font:inherit;font-size:10px}
+.ksp-portal-root .ksp-application-search input::placeholder{color:#7d878d}
+.ksp-portal-root .ksp-application-menu-wrap{position:relative}
+.ksp-portal-root .ksp-application-menu-trigger{display:flex;height:31px;align-items:center;gap:6px;padding:0 9px;border:1px solid #dce2e6;border-radius:6px;background:#fff;color:#4c5960;font-size:10px;cursor:pointer}
+.ksp-portal-root .ksp-application-menu-trigger:hover, .ksp-portal-root .ksp-application-menu-trigger.ksp-open{border-color:#b7c7ce;color:var(--ksp-teal)}
+.ksp-portal-root .ksp-application-menu-trigger .ksp-chevron-up{transform:rotate(180deg)}
+.ksp-portal-root .ksp-application-popover{position:absolute;z-index:20;top:calc(100% + 6px);right:0;width:286px;padding:15px;background:#fff;border:1px solid #dce2e6;border-radius:10px;box-shadow:0 12px 28px #1d34421c;color:#4e5960}
+.ksp-portal-root .ksp-application-popover>strong{display:block;color:#545d62;font-size:10px;font-weight:700}
+.ksp-portal-root .ksp-application-popover-divider{height:1px;margin:9px 0 10px;background:#e1e5e8}
+.ksp-portal-root .ksp-application-sort-popover{width:292px}
+.ksp-portal-root .ksp-application-sort-popover>button{display:flex;width:100%;min-height:38px;align-items:center;justify-content:space-between;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#59636a;text-align:left;font-size:10px;cursor:pointer}
+.ksp-portal-root .ksp-application-sort-popover>button:hover{background:#f3f7f9;color:var(--ksp-teal)}
+.ksp-portal-root .ksp-application-sort-popover>button.ksp-selected{background:#e8f3f7;color:var(--ksp-teal);font-weight:700}
+.ksp-portal-root .ksp-application-filter-popover fieldset{display:flex;flex-direction:column;gap:6px;margin:0;padding:0 0 10px;border:0;border-bottom:1px solid #e2e6e9}
+.ksp-portal-root .ksp-application-filter-popover fieldset+fieldset{padding-top:10px}
+.ksp-portal-root .ksp-application-filter-popover legend{margin-bottom:7px;color:#59636a;font-size:9px;font-weight:700}
+.ksp-portal-root .ksp-application-filter-popover fieldset label{display:flex;align-items:center;gap:7px;color:#566169;font-size:9px;cursor:pointer}
+.ksp-portal-root .ksp-application-filter-popover input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:var(--ksp-teal)}
+.ksp-portal-root .ksp-application-filter-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px}
+.ksp-portal-root .ksp-application-filter-actions>button:first-child{padding:6px 3px;border:0;background:transparent;color:#59636a;font-size:9px;cursor:pointer}
+.ksp-portal-root .ksp-application-filter-actions>.ksp-button{min-height:29px;padding:0 10px;font-size:9px}
+.ksp-portal-root .ksp-application-card-list{display:flex;flex-direction:column;gap:12px}
+.ksp-portal-root .ksp-application-card{overflow:hidden;border:1px solid #dce2e6;border-radius:11px;background:#fff}
+.ksp-portal-root .ksp-application-card-main{display:flex;min-height:57px;align-items:center;gap:11px;padding:11px 14px}
+.ksp-portal-root .ksp-application-company-icon{display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;border-radius:7px;background:#e8f3f6;color:#0780a4}
+.ksp-portal-root .ksp-application-card-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
+.ksp-portal-root .ksp-application-card-company{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ksp-portal-root .ksp-application-card-company>strong{color:#28343b;font-size:10px;font-weight:700}
+.ksp-portal-root .ksp-application-card-role{color:#68757c;font-size:10px}
+.ksp-portal-root .ksp-application-type-chip{padding:2px 8px;border-color:#b8e5f5;background:#f1fbff;color:#087da2;font-size:9px}
+.ksp-portal-root .ksp-application-type-chip.ksp-internship{border-color:#d9c5ff;background:#f6f0ff;color:#7733db}
+.ksp-portal-root .ksp-application-card-main>.ksp-status-pill{margin-left:auto;flex:0 0 auto}
+.ksp-portal-root .ksp-application-card-main>.ksp-status-pill.ksp-applied{background:#eef0f1;color:#6e777c}
+.ksp-portal-root .ksp-application-card-footer{display:flex;min-height:56px;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid #e5e9ec}
+.ksp-portal-root .ksp-application-card-facts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ksp-portal-root .ksp-application-card-facts>span{display:inline-flex;align-items:center;gap:5px;color:#59656c;font-size:9px}
+.ksp-portal-root .ksp-application-card-facts svg{color:#6c7a81}
+.ksp-portal-root .ksp-application-view-button{display:inline-flex;min-width:108px;height:31px;align-items:center;justify-content:center;padding:0 12px;border:1px solid #0780ad;border-radius:6px;background:#fff;color:#087da2;text-decoration:none;font-size:9px;font-weight:600}
+.ksp-portal-root .ksp-application-view-button:hover{background:#f0f9fc}
+@media(max-width:900px){.ksp-portal-root .ksp-applications-toolbar{align-items:stretch;flex-direction:column}.ksp-portal-root .ksp-application-controls{justify-content:flex-end}.ksp-portal-root .ksp-application-search{width:min(320px,100%)} }
+@media(max-width:620px){.ksp-portal-root .ksp-application-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ksp-portal-root .ksp-application-metric{min-height:62px;padding:10px 12px}.ksp-portal-root .ksp-applications-toolbar{gap:10px}.ksp-portal-root .ksp-application-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.ksp-portal-root .ksp-application-search{width:100%;grid-column:1/-1}.ksp-portal-root .ksp-application-card-main{padding:10px;gap:8px}.ksp-portal-root .ksp-application-card-main>.ksp-status-pill{font-size:8px}.ksp-portal-root .ksp-application-card-footer{align-items:flex-start;flex-direction:column;padding:9px 10px}.ksp-portal-root .ksp-application-card-facts{gap:7px 12px}.ksp-portal-root .ksp-application-view-button{align-self:flex-end}.ksp-portal-root .ksp-application-popover{right:0;width:min(286px,calc(100vw - 34px))}.ksp-portal-root .ksp-application-sort-popover{width:min(292px,calc(100vw - 34px))}}

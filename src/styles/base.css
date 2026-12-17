@@ -7,7 +7,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   font-smooth: always;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
   --ksp-ink: #1d2733;
   --ksp-muted: #75808b;
@@ -21,6 +21,23 @@
   --ksp-amber: #d57913;
   --ksp-red: #bd3f39;
   --ksp-shadow: 0 2px 8px rgba(20, 48, 65, 0.035);
+}
+.ksp-portal-root h1 {
+  font-size: 16px !important;
+}
+.ksp-portal-root h2,
+.ksp-portal-root h3,
+.ksp-portal-root h4,
+.ksp-portal-root h5,
+.ksp-portal-root h6 {
+  font-size: 14px !important;
+}
+.ksp-portal-root p {
+  font-size: 12px !important;
+}
+.ksp-portal-root * {
+  font-size: 12px !important;
+  font-family: "Poppins", sans-serif !important;
 }
 .ksp-portal-root, .ksp-portal-root * {
   box-sizing: border-box;
@@ -76,14 +93,14 @@
   place-items: center;
   color: #fff;
   font:
-    800 13px Manrope,
+    600 13px Manrope,
     sans-serif;
   letter-spacing: -0.5px;
 }
 .ksp-portal-root .ksp-brand strong {
   display: block;
   font:
-    700 13px Manrope,
+    600 13px Manrope,
     sans-serif;
   color: #202d37;
 }
@@ -98,7 +115,7 @@
   font-size: 9px;
   letter-spacing: 1.25px;
   color: #9aa4ad;
-  font-weight: 700;
+  font-weight: 600;
   padding: 23px 8px 10px;
 }
 .ksp-portal-root .ksp-side-nav {
@@ -155,7 +172,7 @@
   background: #e4f2f4;
   color: #087da2;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   flex-shrink: 0;
 }
 .ksp-portal-root .ksp-profile-copy {
@@ -242,12 +259,12 @@
   gap: 5px;
   font-size: 9px;
   letter-spacing: 1.15px;
-  font-weight: 700;
+  font-weight: 600;
   color: #7b8790;
 }
 .ksp-portal-root .ksp-page-heading h1 {
   font:
-    700 22px Manrope,
+    600 22px Manrope,
     sans-serif;
   letter-spacing: -0.5px;
   color: #1d2733;
@@ -279,7 +296,7 @@
   align-items: center;
   gap: 6px;
   font:
-    700 11px Manrope,
+    600 11px Manrope,
     sans-serif;
   color: #34414a;
 }
@@ -349,13 +366,13 @@
 }
 .ksp-portal-root .ksp-date-block strong {
   font:
-    800 14px Manrope,
+    600 14px Manrope,
     sans-serif;
 }
 .ksp-portal-root .ksp-date-block small {
   font-size: 8px;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ksp-portal-root .ksp-activity-copy {
   min-width: 0;
@@ -383,12 +400,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  padding: 4px 7px;
+  min-height: 24px;
+  padding: 4px 10px;
   background: #eef1f3;
   color: #65717a;
   font-size: 8px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
+  line-height: 1.2;
   text-transform: capitalize;
 }
 .ksp-portal-root .ksp-status-pill.ksp-applied, .ksp-portal-root .ksp-status-pill.ksp-in_progress, .ksp-portal-root .ksp-status-pill.ksp-upcoming, .ksp-portal-root .ksp-status-pill.ksp-pending {

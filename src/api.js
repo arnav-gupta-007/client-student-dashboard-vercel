@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const apiBaseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8001/api/v2";
+const apiBaseURL = import.meta.env.BASE_URL || "http://localhost:8001/api/v2";
 
 export const api = axios.create({
   baseURL: apiBaseURL,
@@ -14,7 +14,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (!error.response && ["ERR_NETWORK", "ECONNABORTED", "ETIMEDOUT"].includes(error.code)) {
+    if (
+      !error.response &&
+      ["ERR_NETWORK", "ECONNABORTED", "ETIMEDOUT"].includes(error.code)
+    ) {
       window.dispatchEvent(new Event("candidate:backend-unavailable"));
     }
     const original = error.config || {};
@@ -65,7 +68,9 @@ api.interceptors.response.use(
 
 export function healthURL() {
   const url = new URL(apiBaseURL, window.location.href);
-  url.pathname = url.pathname.replace(/\/api(?:\/v\d+)?\/?$/i, "").replace(/\/$/, "") + "/health";
+  url.pathname =
+    url.pathname.replace(/\/api(?:\/v\d+)?\/?$/i, "").replace(/\/$/, "") +
+    "/health";
   url.search = "";
   url.hash = "";
   return url.href;
@@ -75,7 +80,11 @@ export async function checkHealth(timeout = 8000) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeout);
   try {
-    const response = await fetch(healthURL(), { mode: "no-cors", cache: "no-store", signal: controller.signal });
+    const response = await fetch(healthURL(), {
+      mode: "no-cors",
+      cache: "no-store",
+      signal: controller.signal,
+    });
     return response.type === "opaque" || response.ok;
   } catch {
     return false;

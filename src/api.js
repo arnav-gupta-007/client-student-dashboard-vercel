@@ -1,9 +1,9 @@
 import axios from "axios";
 
+const apiBaseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8001/api/v2";
+
 export const api = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL ||
-    "https://server-student-dashboard-render.onrender.com/api/v2",
+  baseURL: apiBaseURL,
   timeout: 20000,
 });
 api.interceptors.request.use((config) => {
@@ -14,6 +14,9 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
+    if (!error.response && ["ERR_NETWORK", "ECONNABORTED", "ETIMEDOUT"].includes(error.code)) {
+      window.dispatchEvent(new Event("candidate:backend-unavailable"));
+    }
     const original = error.config || {};
     if (
       error.response?.status === 401 &&
@@ -59,6 +62,27 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+export function healthURL() {
+  const url = new URL(apiBaseURL, window.location.href);
+  url.pathname = url.pathname.replace(/\/api(?:\/v\d+)?\/?$/i, "").replace(/\/$/, "") + "/health";
+  url.search = "";
+  url.hash = "";
+  return url.href;
+}
+
+export async function checkHealth(timeout = 8000) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(healthURL(), { mode: "no-cors", cache: "no-store", signal: controller.signal });
+    return response.type === "opaque" || response.ok;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
 
 export function clearCandidateSession() {
   for (const key of [

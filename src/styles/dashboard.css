@@ -12,3 +12,16 @@
 .ksp-portal-root .ksp-metric-card{align-items:center}
 .ksp-portal-root .ksp-metric-copy{justify-content:center}
 .ksp-portal-root .ksp-metric-copy strong{font-size:24px!important}
+/* Keep the Action Required marker a clear warning icon rather than a text glyph. */
+.ksp-portal-root .ksp-dashboard-actions > h2 > span[aria-hidden="true"] {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 0;
+  color: #d78000;
+}
+.ksp-portal-root .ksp-dashboard-actions > h2 > span[aria-hidden="true"] > svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}

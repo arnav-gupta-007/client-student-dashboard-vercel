@@ -8,7 +8,7 @@
 .ksp-portal-root .ksp-activity-metric strong{color:#252e34;font-size:17px;font-weight:600;line-height:1.1}
 .ksp-portal-root .ksp-most-upcoming-section{display:flex;flex-direction:column;gap:8px}
 .ksp-portal-root .ksp-most-upcoming-section>h2, .ksp-portal-root .ksp-activity-listing>h2{display:flex;align-items:center;gap:7px;margin:0;color:#29363e;font:600 11px Manrope,sans-serif}
-.ksp-portal-root .ksp-most-upcoming-section>h2>span{display:grid;width:14px;height:14px;place-items:center;border:1.5px solid #ed9a16;border-radius:50%;color:#dc8700;font:600 10px 'DM Sans',sans-serif}
+.ksp-portal-root .ksp-most-upcoming-section>h2>span{display:inline-flex;align-items:center;color:#dc8700}
 .ksp-portal-root .ksp-activity-reference-card{overflow:hidden;border:1px solid #dce2e6;border-radius:10px;background:#fff}
 .ksp-portal-root .ksp-activity-reference-card.ksp-featured{border-color:#f2a52c;background:#fcfbf7}
 .ksp-portal-root .ksp-activity-reference-main{display:flex;min-height:58px;align-items:center;gap:10px;padding:10px 13px}

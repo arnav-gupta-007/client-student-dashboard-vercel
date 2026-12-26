@@ -1,7 +1,9 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: import.meta.env.BASE_URL || "http://localhost:8001/api/v2",
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL ||
+    "https://server-student-dashboard-render.onrender.com/api/v2",
   timeout: 20000,
 });
 api.interceptors.request.use((config) => {

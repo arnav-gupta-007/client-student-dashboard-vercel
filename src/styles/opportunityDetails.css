@@ -53,3 +53,4 @@
 
 .ksp-portal-root .ksp-opportunity-timeline-step.ksp-failed .ksp-opportunity-timeline-marker{border-color:#f0b8b8;background:#fff0f0;color:#d93030}
 .ksp-portal-root .ksp-opportunity-timeline-step.ksp-failed .ksp-opportunity-step-status{color:#c92a2a}
+.ksp-portal-root .ksp-opportunity-document-link{padding:0;border:0;background:transparent;cursor:pointer}

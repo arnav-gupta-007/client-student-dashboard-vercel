@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, Building2, Check, Clock3, MapPin, X } from 'lucide-react';
-import { dateLabel, packageLabel, timeLabel } from '../api.js';
+import { api, dateLabel, packageLabel, timeLabel } from '../api.js';
 
 const text = value => Array.isArray(value) ? value.filter(Boolean).join(', ') : (value ?? '');
 const list = (...values) => values.flatMap(value => Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[,\n]/) : []).map(value => String(value).trim()).filter(Boolean);
@@ -14,6 +14,7 @@ function Row({label,value}) { return <div className="ksp-opportunity-overview-ro
 export default function OpportunityDetailView({data, application, applicationMode = false, busy = false, onBack, onApply, onSave, onWithdraw}) {
   const [tab,setTab] = useState('description');
   const [applyConfirm,setApplyConfirm] = useState(false);
+  const [fileBusy,setFileBusy] = useState(false);
   async function confirmApply(){if(await onApply?.())setApplyConfirm(false)}
   const eligibility = data.eligibility_criteria || {};
   const workflow = data.hiring_workflow || [];
@@ -31,6 +32,22 @@ export default function OpportunityDetailView({data, application, applicationMod
   const company = data.company || data.organization?.name || 'Employer';
   const skills = list(data.required_skills, data.skills, job.required_skills);
   const details = data.description || data.purpose || job.description || '';
+  const attachedFile = data.job_description_file || data.job_description || data.attachment || data.document || {};
+  const attachedUrl = data.job_description_url || data.document_url || data.attachment_url || attachedFile.url || attachedFile.download_url;
+  const attachedName = data.job_description_file_name || data.document_name || data.attachment_name || attachedFile.file_name || attachedFile.name;
+  const hasAttachedFile = Boolean(attachedUrl || data.job_description_available);
+  async function openAttachedFile(){
+    const popup = window.open('', '_blank');
+    setFileBusy(true);
+    try {
+      const { data: response } = await api.get(`/candidate/opportunities/${data.id}/job-description`);
+      if (popup) popup.location.href = response.data.url;
+      else window.location.assign(response.data.url);
+    } catch (error) {
+      popup?.close();
+      window.alert(error.response?.data?.error?.message || 'Could not open the job description file.');
+    } finally { setFileBusy(false); }
+  }
   const overview = [
     ['Category',data.category || data.job_category || job.category || 'Not specified'],
     ['Job Functions',data.job_functions || data.job_function || job.job_functions || 'Not specified'],
@@ -57,7 +74,7 @@ export default function OpportunityDetailView({data, application, applicationMod
           <Section title="Job Description"><div className="ksp-opportunity-rich-text"><strong>Role : {role}</strong>{details&&<p>{details}</p>}{skills.length>0&&<><strong>Required Skills and Software Proficiency</strong><p>{skills.join(', ')}</p></>}</div></Section>
           <Section title="Required Skills">{skills.length?<div className="ksp-opportunity-requirement-tags">{skills.map(skill=><span key={skill}>{skill}</span>)}</div>:<p className="ksp-opportunity-rich-text">No specific skills listed for this role.</p>}</Section>
           <Section title="Additional Information"><p className="ksp-opportunity-rich-text">{show(data.other_details||data.additional_information,'No additional information added for this job profile')}</p></Section>
-          <Section title="Attached Document">{data.document_url||data.attachment_url?<a className="ksp-opportunity-document-link" href={data.document_url||data.attachment_url} target="_blank" rel="noreferrer">View attached document <ArrowRight size={13}/></a>:<p className="ksp-opportunity-rich-text">No attached document for this job profile</p>}</Section>
+          <Section title="Attached Document">{hasAttachedFile?<button className="ksp-opportunity-document-link" type="button" onClick={openAttachedFile} disabled={fileBusy}>{fileBusy?'Opening file…':attachedName || 'View attached document'} <ArrowRight size={13}/></button>:<p className="ksp-opportunity-rich-text">No attached document for this job profile</p>}</Section>
         </>}
         {tab==='workflow'&&<div className="ksp-opportunity-workflow-panel">{workflow.length?<ol className="ksp-opportunity-timeline">{workflow.map((step,index)=>{const failed=step.result_status==='failed';const state=failed?'failed':step.status||'upcoming';const roundType=step.round_type?step.round_type.replaceAll('_',' '):'';const when=step.scheduled_at?`${dateLabel(step.scheduled_at,{day:'numeric',month:'short'})}${timeLabel(step.scheduled_at)?` · ${timeLabel(step.scheduled_at)}`:''}`:step.detail?`Submitted on ${dateLabel(step.detail,{day:'numeric',month:'short',year:'numeric'})}`:'';return <li className={`ksp-opportunity-timeline-step ksp-${state}`} key={step.id||index}><span className="ksp-opportunity-timeline-marker">{failed?<X size={14}/>:state==='completed'?<Check size={14}/>:index+1}</span><div><strong>{step.name||`Stage ${index+1}`}</strong><span className="ksp-opportunity-step-status">{failed?'Failed':statusLabel(state)}{roundType?` · ${roundType}`:''}</span>{when&&<small>{when}</small>}{step.venue&&<small>Venue: {step.venue}</small>}</div></li>})}</ol>:<p className="ksp-opportunity-workflow-note"><Clock3 size={14}/> Hiring workflow has not been published yet.</p>}{applicationMode&&data.can_withdraw&&onWithdraw&&<div className="ksp-application-detail-actions"><button className="ksp-button ksp-secondary" disabled={busy} onClick={onWithdraw}>Withdraw application</button></div>}</div>}
         {tab==='eligibility'&&<>
